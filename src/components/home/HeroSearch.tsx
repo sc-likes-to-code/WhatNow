@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import { Search, ArrowRight, AlertCircle, Layers, Sparkles, CheckCircle2, RefreshCw } from 'lucide-react';
 import { getCommonEmergencies, searchEmergencies, getEmergencyBySlug } from '@/data/emergencies';
@@ -14,6 +14,21 @@ export const HeroSearch: React.FC = () => {
   const [isFocused, setIsFocused] = useState(false);
   const [loading, setLoading] = useState(false);
   const [intentAnalysis, setIntentAnalysis] = useState<ClassificationResult | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // Deactivate search box when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setIsFocused(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   const searchResults = useMemo(() => {
     if (!query.trim()) return [];
@@ -55,33 +70,33 @@ export const HeroSearch: React.FC = () => {
     : [];
 
   return (
-    <section className="relative pt-8 pb-16 md:pt-14 md:pb-24 bg-gradient-to-b from-warm-100/70 via-warm-50 to-warm-50 overflow-hidden">
+    <section className="relative pt-10 pb-20 md:pt-16 md:pb-28 bg-gradient-to-b from-warm-100/70 via-warm-50 to-warm-50 overflow-hidden">
       {/* Soft backdrop blur decoration */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-amber-100/40 blur-[100px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-amber-100/40 blur-[110px] rounded-full pointer-events-none -z-10" />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center">
         {/* Hero Title */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-charcoal-900 tracking-tight leading-[1.1] mb-5">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-charcoal-900 tracking-tight leading-[1.1] mb-6">
           SOMETHING JUST HAPPENED?
         </h1>
 
-        {/* Supporting Copy */}
-        <p className="text-lg sm:text-xl text-stone-600 font-normal max-w-2xl mx-auto leading-relaxed mb-8 sm:mb-10">
+        {/* Supporting Copy - Stretched margins equally on both sides */}
+        <p className="text-lg sm:text-xl md:text-2xl text-stone-600 font-normal max-w-4xl mx-auto leading-relaxed mb-10 sm:mb-12 px-2">
           Don&apos;t panic. Tell us what happened and we&apos;ll help you figure out what to do next.
         </p>
 
-        {/* Primary Input Container */}
-        <div className="relative max-w-2xl mx-auto text-left mb-10">
+        {/* Primary Input Container - Enlarged & Prominent */}
+        <div ref={containerRef} className="relative max-w-4xl mx-auto text-left mb-12">
           <div
-            className={`relative flex items-center rounded-2xl bg-white shadow-soft-lg border transition-all ${
-              isFocused ? 'border-amber-500 ring-4 ring-amber-500/10' : 'border-stone-200 hover:border-stone-300'
+            className={`relative flex items-center rounded-2xl bg-white shadow-soft-lg border-2 transition-all ${
+              isFocused ? 'border-amber-500 ring-4 ring-amber-500/15' : 'border-amber-400/90 hover:border-amber-500'
             }`}
           >
-            <div className="pl-5 text-stone-400">
+            <div className="pl-6 text-amber-500">
               {loading ? (
-                <RefreshCw className="w-6 h-6 text-amber-600 animate-spin" />
+                <RefreshCw className="w-7 h-7 text-amber-600 animate-spin" />
               ) : (
-                <Search className="w-6 h-6 text-amber-600" />
+                <Search className={`w-7 h-7 transition-colors ${isFocused ? 'text-amber-600' : 'text-amber-500'}`} />
               )}
             </div>
 
@@ -90,8 +105,8 @@ export const HeroSearch: React.FC = () => {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onFocus={() => setIsFocused(true)}
-              placeholder="Describe what happened... (e.g. Someone took my backpack with my phone and wallet inside)"
-              className="w-full py-4 sm:py-5 pl-3.5 pr-12 text-base sm:text-lg text-charcoal-900 bg-transparent placeholder-stone-400 focus:outline-none rounded-2xl"
+              placeholder="Describe what happened... (e.g. Lost phone or stolen card)"
+              className="w-full py-5 sm:py-6 pl-4 pr-16 text-lg sm:text-xl lg:text-2xl text-charcoal-900 bg-transparent placeholder-stone-400 focus:outline-none rounded-2xl"
             />
 
             {query && (
@@ -100,7 +115,7 @@ export const HeroSearch: React.FC = () => {
                   setQuery('');
                   setIntentAnalysis(null);
                 }}
-                className="absolute right-4 text-xs font-semibold text-stone-400 hover:text-stone-600 bg-stone-100 px-2 py-1 rounded-md"
+                className="absolute right-5 text-xs sm:text-sm font-semibold text-stone-400 hover:text-stone-600 bg-stone-100 px-3 py-1.5 rounded-md"
               >
                 Clear
               </button>

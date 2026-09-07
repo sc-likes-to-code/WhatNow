@@ -9,13 +9,13 @@ import { ArrowRight } from 'lucide-react';
 
 export const CategoryGrid: React.FC = () => {
   return (
-    <section className="py-12 sm:py-16 bg-warm-50 border-t border-stone-200/60">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <h2 className="text-2xl sm:text-3xl font-bold text-charcoal-900 tracking-tight">
+    <section className="py-14 sm:py-20 bg-warm-50 border-t border-stone-200/60">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-charcoal-900 tracking-tight">
             Browse by Situation Category
           </h2>
-          <p className="text-sm sm:text-base text-stone-600 mt-2">
+          <p className="text-base sm:text-lg text-stone-600 mt-2.5">
             Clear, actionable steps categorized by the type of emergency you are facing.
           </p>
         </div>

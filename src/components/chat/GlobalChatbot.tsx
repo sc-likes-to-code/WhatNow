@@ -181,19 +181,19 @@ export const GlobalChatbot: React.FC = () => {
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 pointer-events-none flex flex-col items-end">
       {/* Floating Chat Panel */}
       {isOpen && (
-        <div className="pointer-events-auto w-[calc(100vw-32px)] sm:w-[410px] h-[540px] max-h-[82vh] mb-3 bg-white rounded-3xl border border-stone-200/90 shadow-soft-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 transition-all">
+        <div className="pointer-events-auto w-[calc(100vw-32px)] sm:w-[430px] h-[570px] max-h-[82vh] mb-3 bg-white rounded-3xl border border-stone-200/90 shadow-soft-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 transition-all">
           {/* Header */}
-          <div className="px-4 py-3 bg-warm-100/90 border-b border-stone-200 flex items-center justify-between shrink-0">
+          <div className="px-4 py-3.5 bg-warm-100/90 border-b border-stone-200 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-amber-500 text-charcoal-900 flex items-center justify-center font-bold text-xs shadow-soft-xs">
-                <Sparkles className="w-4 h-4 text-charcoal-900" />
+              <div className="w-8.5 h-8.5 rounded-full bg-amber-500 text-charcoal-900 flex items-center justify-center font-bold text-xs shadow-soft-xs">
+                <Sparkles className="w-4.5 h-4.5 text-charcoal-900" />
               </div>
               <div>
-                <h3 className="font-extrabold text-charcoal-900 text-sm leading-tight flex items-center gap-1.5">
+                <h3 className="font-extrabold text-charcoal-900 text-sm sm:text-base leading-tight flex items-center gap-1.5">
                   <span>WhatNow Assistant</span>
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse inline-block" />
                 </h3>
-                <p className="text-[10px] text-stone-500">Empathy + Emergency Guidance</p>
+                <p className="text-[10px] sm:text-[11px] text-stone-500">Empathy + Emergency Guidance</p>
               </div>
             </div>
 

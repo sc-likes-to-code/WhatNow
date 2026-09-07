@@ -52,8 +52,8 @@ export const EmergencyView: React.FC<EmergencyViewProps> = ({ scenario }) => {
   }
 
   return (
-    <div className="min-h-screen bg-warm-50 py-8 sm:py-12">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+    <div className="min-h-screen bg-warm-50 py-10 sm:py-14">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6">
         {/* Back Nav & Panic Mode Switch */}
         <div className="flex items-center justify-between gap-4 mb-6">
           <Link
@@ -66,36 +66,36 @@ export const EmergencyView: React.FC<EmergencyViewProps> = ({ scenario }) => {
 
           <button
             onClick={togglePanicMode}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-soft-sm transition-all active:scale-[0.98]"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm shadow-soft-sm transition-all active:scale-[0.98]"
           >
-            <Zap className="w-3.5 h-3.5 fill-white" />
+            <Zap className="w-4 h-4 fill-white" />
             <span>PANIC MODE</span>
           </button>
         </div>
 
         {/* Emergency Page Title Header */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-soft-sm mb-8">
+        <div className="bg-white rounded-3xl p-6 sm:p-9 border border-stone-200 shadow-soft-sm mb-8">
           <div className="flex flex-wrap items-center gap-3 mb-4">
             <SeverityBadge severity={scenario.severity} />
-            <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider">
+            <span className="text-xs sm:text-sm font-semibold text-stone-500 uppercase tracking-wider">
               Category: {scenario.category}
             </span>
-            <span className="text-xs text-stone-400">
+            <span className="text-xs sm:text-sm text-stone-400">
               Verified: {scenario.lastVerified}
             </span>
           </div>
 
-          <div className="flex items-start gap-4 mb-3">
-            <div className="w-12 h-12 rounded-2xl bg-amber-100/80 text-amber-900 flex items-center justify-center shrink-0">
-              <IconRenderer name={scenario.iconName} className="w-6 h-6" />
+          <div className="flex items-start gap-4 mb-4">
+            <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-amber-100/80 text-amber-900 flex items-center justify-center shrink-0">
+              <IconRenderer name={scenario.iconName} className="w-6 h-6 sm:w-7 sm:h-7" />
             </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-charcoal-900 tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-charcoal-900 tracking-tight leading-tight">
               {scenario.title}
             </h1>
           </div>
 
           {/* Reassuring Explanation */}
-          <div className="mt-4 p-4 rounded-2xl bg-warm-100/70 border border-amber-200/60 text-charcoal-900 text-sm sm:text-base font-medium leading-relaxed">
+          <div className="mt-4 p-5 sm:p-6 rounded-2xl bg-warm-100/70 border border-amber-200/60 text-charcoal-900 text-base sm:text-lg font-medium leading-relaxed">
             {scenario.reassuringMessage}
           </div>
 

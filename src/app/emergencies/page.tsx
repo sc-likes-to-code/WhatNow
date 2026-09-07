@@ -34,18 +34,18 @@ function DirectoryContent() {
   ];
 
   return (
-    <div className="min-h-screen bg-warm-50 py-8 sm:py-12">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-warm-50 py-10 sm:py-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100/70 text-amber-900 text-xs font-semibold mb-3">
-            <Compass className="w-3.5 h-3.5" />
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100/70 text-amber-900 text-xs sm:text-sm font-semibold mb-3.5">
+            <Compass className="w-4 h-4" />
             <span>Emergency Directory & Intelligence</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-charcoal-900 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-charcoal-900 tracking-tight">
             What emergency are you dealing with?
           </h1>
-          <p className="text-stone-600 text-sm sm:text-base mt-2">
+          <p className="text-stone-600 text-base sm:text-lg mt-3">
             Search naturally, select a scenario, or launch a multi-emergency bundle.
           </p>
         </div>

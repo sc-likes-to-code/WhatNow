@@ -10,30 +10,30 @@ export const Header: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-40 bg-warm-50/90 backdrop-blur-md border-b border-stone-200/70 transition-all">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 sm:h-20 md:h-22">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group">
+          <Link href="/" className="flex items-center gap-3 shrink-0 group">
             <img
               src="/logo.png"
               alt="WhatNow? Logo"
-              className="w-9 h-9 rounded-xl shadow-soft-sm group-hover:scale-105 transition-transform object-cover"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shadow-soft-sm group-hover:scale-105 transition-transform object-cover"
             />
             <div className="flex flex-col">
               <span className="font-bold text-xl sm:text-2xl text-charcoal-900 tracking-tight leading-none group-hover:text-charcoal-700 transition-colors">
                 WhatNow<span className="text-amber-600 font-extrabold">?</span>
               </span>
-              <span className="text-[10px] uppercase font-semibold text-stone-500 tracking-widest mt-0.5">
+              <span className="text-[10px] sm:text-[11px] uppercase font-semibold text-stone-500 tracking-widest mt-0.5">
                 First Response Engine
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden md:flex items-center gap-5 lg:gap-8 shrink-0">
             <Link
               href="/emergencies"
-              className="text-stone-700 hover:text-charcoal-950 font-medium text-sm transition-colors flex items-center gap-1.5"
+              className="text-stone-700 hover:text-charcoal-950 font-medium text-sm sm:text-base transition-colors flex items-center gap-1.5 whitespace-nowrap"
             >
               <Compass className="w-4 h-4 text-stone-500" />
               <span>Emergencies</span>
@@ -41,7 +41,7 @@ export const Header: React.FC = () => {
 
             <Link
               href="/trust"
-              className="text-stone-700 hover:text-charcoal-950 font-medium text-sm transition-colors flex items-center gap-1.5"
+              className="text-stone-700 hover:text-charcoal-950 font-medium text-sm sm:text-base transition-colors flex items-center gap-1.5 whitespace-nowrap"
             >
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
               <span>Trust & Sources</span>
@@ -49,19 +49,19 @@ export const Header: React.FC = () => {
 
             <Link
               href="/how-it-works"
-              className="text-stone-700 hover:text-charcoal-950 font-medium text-sm transition-colors"
+              className="text-stone-700 hover:text-charcoal-950 font-medium text-sm sm:text-base transition-colors whitespace-nowrap"
             >
               How it works
             </Link>
           </nav>
 
           {/* Location Badge & Primary CTA */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-2.5 sm:gap-3.5 shrink-0">
             <LocationBadge />
 
             <Link
               href="/emergencies"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 text-warm-50 font-medium text-sm shadow-soft-sm transition-all active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 text-warm-50 font-medium text-sm sm:text-base shadow-soft-sm transition-all active:scale-[0.98] whitespace-nowrap shrink-0"
             >
               <span>Find what to do</span>
               <ArrowRight className="w-4 h-4 text-stone-300" />
