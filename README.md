@@ -6,7 +6,6 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
 [![Google Gemini](https://img.shields.io/badge/AI-Google_Gemini_3.1-8E75B2?style=flat-square&logo=google)](https://ai.google.dev/)
-[![License](https://img.shields.io/badge/License-MIT-green.style=flat-square)](#license)
 
 WhatNow? is a practical, digital first-response platform designed to help people navigate unexpected real-life situations. When something goes wrong — a lost passport, a stolen credit card, a hacked account, or a car breakdown — WhatNow? turns scattered panic into prioritized, verified, step-by-step action plans.
 
@@ -533,7 +532,7 @@ WhatNow? adheres to **WCAG 2.1 AA** guidelines:
 ## Contributing & Reporting Issues
 
 ### Reporting Inaccuracies or Broken Links
-If you find an outdated helpline number, changed government URL, or incorrect regional step, submit a report via [/report](https://github.com/sc-likes-to-code/WhatNow/blob/main/src/app/report/page.tsx) or click **Report an Issue** on any emergency guide page.
+If you find an outdated helpline number, changed government URL, or incorrect regional step, submit a report via [/report](https://whatnow-sc.vercel.app/report) or click **Report an Issue** on any emergency guide page.
 
 ### Code Contributions
 1. Fork the repository.
@@ -563,7 +562,7 @@ WhatNow? was developed through a structured, modular engineering trajectory:
 
 WhatNow? was built as an independent software project to prove that emergency response tools can be calm, practical, authoritative, and privacy-respecting without sacrificing modern user experience or leveraging invasive tracking.
 
-Learn more on the [About Creator](https://github.com/sc-likes-to-code/WhatNow/blob/main/src/app/about/creator/page.tsx) page (`/about/creator`).
+Learn more on the [About Creator](https://whatnow-sc.vercel.app/about/creator) page.
 
 ---
 
