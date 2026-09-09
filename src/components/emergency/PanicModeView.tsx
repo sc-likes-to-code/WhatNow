@@ -37,6 +37,8 @@ export const PanicModeView: React.FC<PanicModeViewProps> = ({ scenario, onExit }
     }
     if (currentStepIndex < total - 1) {
       setCurrentStepIndex((prev) => prev + 1);
+    } else {
+      onExit();
     }
   };
 
@@ -123,11 +125,11 @@ export const PanicModeView: React.FC<PanicModeViewProps> = ({ scenario, onExit }
                 {isCurrentChecked ? (
                   <>
                     <CheckCircle2 className="w-6 h-6 text-emerald-400" />
-                    <span>Completed • Next Step</span>
+                    <span>{currentStepIndex === total - 1 ? 'Completed • Exit Focus' : 'Completed • Next Step'}</span>
                   </>
                 ) : (
                   <>
-                    <span>Mark Complete & Continue</span>
+                    <span>{currentStepIndex === total - 1 ? 'Mark Complete & Exit Focus' : 'Mark Complete & Continue'}</span>
                     <ArrowRight className="w-5 h-5" />
                   </>
                 )}
