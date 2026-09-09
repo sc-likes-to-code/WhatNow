@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 
 const STORAGE_KEY_PREFIX = 'whatnow_checklist_';
-const PANIC_MODE_KEY = 'whatnow_panic_mode';
 const DECISION_ANSWERS_KEY_PREFIX = 'whatnow_decision_';
 
 export function useChecklistState(slug: string) {
@@ -48,27 +47,8 @@ export function useChecklistState(slug: string) {
 export function usePanicModeState() {
   const [isPanicMode, setIsPanicMode] = useState(false);
 
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(PANIC_MODE_KEY);
-      if (saved !== null) {
-        setIsPanicMode(JSON.parse(saved));
-      }
-    } catch (e) {
-      console.warn('Failed to load panic mode state', e);
-    }
-  }, []);
-
   const togglePanicMode = () => {
-    setIsPanicMode((prev) => {
-      const next = !prev;
-      try {
-        localStorage.setItem(PANIC_MODE_KEY, JSON.stringify(next));
-      } catch (e) {
-        console.warn('Failed to save panic mode state', e);
-      }
-      return next;
-    });
+    setIsPanicMode((prev) => !prev);
   };
 
   return { isPanicMode, togglePanicMode, setIsPanicMode };
