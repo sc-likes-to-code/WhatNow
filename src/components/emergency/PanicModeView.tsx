@@ -2,16 +2,21 @@
 
 import React, { useState } from 'react';
 import { EmergencyScenario } from '@/types/emergency';
-import { useChecklistState } from '@/lib/storage';
 import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, ShieldCheck, Sparkles, X } from 'lucide-react';
 
 interface PanicModeViewProps {
   scenario: EmergencyScenario;
   onExit: () => void;
+  completedItems: Record<string, boolean>;
+  toggleItem: (id: string) => void;
 }
 
-export const PanicModeView: React.FC<PanicModeViewProps> = ({ scenario, onExit }) => {
-  const { completedItems, toggleItem } = useChecklistState(scenario.slug);
+export const PanicModeView: React.FC<PanicModeViewProps> = ({
+  scenario,
+  onExit,
+  completedItems,
+  toggleItem,
+}) => {
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
 
   // Combine immediate actions into Panic sequence

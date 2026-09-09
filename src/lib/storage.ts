@@ -21,15 +21,16 @@ export function useChecklistState(slug: string) {
   }, [slug]);
 
   const toggleItem = (id: string) => {
-    setCompletedItems((prev) => {
-      const updated = { ...prev, [id]: !prev[id] };
-      try {
-        localStorage.setItem(`${STORAGE_KEY_PREFIX}${slug}`, JSON.stringify(updated));
-      } catch (e) {
-        console.warn('Failed to save checklist state to localStorage', e);
-      }
-      return updated;
-    });
+    try {
+      const saved = localStorage.getItem(`${STORAGE_KEY_PREFIX}${slug}`);
+      const current: Record<string, boolean> = saved ? JSON.parse(saved) : completedItems;
+      const updated = { ...current, [id]: !current[id] };
+      localStorage.setItem(`${STORAGE_KEY_PREFIX}${slug}`, JSON.stringify(updated));
+      setCompletedItems(updated);
+    } catch (e) {
+      console.warn('Failed to save checklist state to localStorage', e);
+      setCompletedItems((prev) => ({ ...prev, [id]: !prev[id] }));
+    }
   };
 
   const resetChecklist = () => {

@@ -11,6 +11,8 @@ interface ChecklistSectionProps {
   title: string;
   items: ActionItem[];
   iconEmoji?: string;
+  completedItems?: Record<string, boolean>;
+  toggleItem?: (id: string) => void;
 }
 
 export const ChecklistSection: React.FC<ChecklistSectionProps> = ({
@@ -18,8 +20,12 @@ export const ChecklistSection: React.FC<ChecklistSectionProps> = ({
   title,
   items,
   iconEmoji = '⚡',
+  completedItems: completedItemsProp,
+  toggleItem: toggleItemProp,
 }) => {
-  const { completedItems, toggleItem } = useChecklistState(slug);
+  const internalState = useChecklistState(slug);
+  const completedItems = completedItemsProp ?? internalState.completedItems;
+  const toggleItem = toggleItemProp ?? internalState.toggleItem;
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   if (!items || items.length === 0) return null;

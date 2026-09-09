@@ -12,7 +12,7 @@ import { VerifiedSourceBadge } from '@/components/emergency/VerifiedSourceBadge'
 import { ReportOutdatedModal } from '@/components/emergency/ReportOutdatedModal';
 import { EmergencyKitSection } from '@/components/emergency/EmergencyKitSection';
 import { RecoveryPlanSection } from '@/components/emergency/RecoveryPlanSection';
-import { usePanicModeState } from '@/lib/storage';
+import { usePanicModeState, useChecklistState } from '@/lib/storage';
 import { useLocation } from '@/context/LocationContext';
 import { getLocalizedEmergencyPlan } from '@/lib/location/localization';
 import {
@@ -36,6 +36,7 @@ interface EmergencyViewProps {
 
 export const EmergencyView: React.FC<EmergencyViewProps> = ({ scenario }) => {
   const { isPanicMode, togglePanicMode, setIsPanicMode } = usePanicModeState();
+  const { completedItems, toggleItem } = useChecklistState(scenario.slug);
   const { location } = useLocation();
   const [activeTimelineTab, setActiveTimelineTab] = useState<'30m' | '24h' | '7d'>('30m');
   const [isReportModalOpen, setIsReportModalOpen] = useState(false);
@@ -48,7 +49,14 @@ export const EmergencyView: React.FC<EmergencyViewProps> = ({ scenario }) => {
   );
 
   if (isPanicMode) {
-    return <PanicModeView scenario={scenario} onExit={() => setIsPanicMode(false)} />;
+    return (
+      <PanicModeView
+        scenario={scenario}
+        completedItems={completedItems}
+        toggleItem={toggleItem}
+        onExit={() => setIsPanicMode(false)}
+      />
+    );
   }
 
   return (
@@ -124,6 +132,8 @@ export const EmergencyView: React.FC<EmergencyViewProps> = ({ scenario }) => {
           title="DO THIS NOW"
           items={localizedPlan.localizedImmediateActions}
           iconEmoji="⚡"
+          completedItems={completedItems}
+          toggleItem={toggleItem}
         />
 
         {/* PHASE 4: EMERGENCY KIT SECTION */}
