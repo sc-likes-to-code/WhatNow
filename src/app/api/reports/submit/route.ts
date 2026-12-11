@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/adminAuth';
 import { OutdatedInfoReport } from '@/types/report';
 
 // In-memory reports storage for Phase 3 prototype/admin demonstration
@@ -42,7 +43,10 @@ export async function POST(req: NextRequest) {
   }
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const denied = requireAdmin(req);
+  if (denied) return denied;
+
   return NextResponse.json({
     success: true,
     reports: reportsStore,
@@ -50,6 +54,9 @@ export async function GET() {
 }
 
 export async function DELETE(req: NextRequest) {
+  const denied = requireAdmin(req);
+  if (denied) return denied;
+
   try {
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');

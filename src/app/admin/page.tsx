@@ -28,12 +28,22 @@ export default function AdminPage() {
     fetchDashboardData();
   }, []);
 
+  // Admin token is asked once per browser tab and sent with each admin request
+  const adminHeaders = (): HeadersInit => {
+    let token = sessionStorage.getItem('whatnow-admin-token');
+    if (!token) {
+      token = window.prompt('Admin token') ?? '';
+      sessionStorage.setItem('whatnow-admin-token', token);
+    }
+    return { 'x-admin-token': token };
+  };
+
   const fetchDashboardData = async () => {
     setLoadingReports(true);
     try {
       const [repRes, msgRes] = await Promise.all([
-        fetch('/api/reports/submit'),
-        fetch('/api/contact/submit'),
+        fetch('/api/reports/submit', { headers: adminHeaders() }),
+        fetch('/api/contact/submit', { headers: adminHeaders() }),
       ]);
       const repData = await repRes.json();
       const msgData = await msgRes.json();
@@ -48,7 +58,7 @@ export default function AdminPage() {
 
   const handleDeleteReport = async (id: string) => {
     try {
-      await fetch(`/api/reports/submit?id=${id}`, { method: 'DELETE' });
+      await fetch(`/api/reports/submit?id=${id}`, { method: 'DELETE', headers: adminHeaders() });
       setReports((prev) => prev.filter((r) => r.id !== id));
     } catch (e) {
       console.error(e);
@@ -57,7 +67,7 @@ export default function AdminPage() {
 
   const handleDeleteMessage = async (id: string) => {
     try {
-      await fetch(`/api/contact/submit?id=${id}`, { method: 'DELETE' });
+      await fetch(`/api/contact/submit?id=${id}`, { method: 'DELETE', headers: adminHeaders() });
       setContactMessages((prev) => prev.filter((m) => m.id !== id));
     } catch (e) {
       console.error(e);
